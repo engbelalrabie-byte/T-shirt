@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — Meridian &amp; Co.</title>
+<meta name="description" content="Meridian & Co. — considered menswear, cut for movement and made to last.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="announce">Free shipping on orders over $150 — Demo Store, no real payments are processed</div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <button class="nav-toggle" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="index.html" class="logo">MERIDIAN <em>&amp; CO.</em></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html" class="">Shop</a>
+        <a href="shop.html?category=Jackets" class="">Outerwear</a>
+        <a href="orders.html" class="">Track Order</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-bar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="header-search" placeholder="Search products" onkeydown="if(event.key==='Enter'){window.location.href='shop.html?q='+encodeURIComponent(this.value)}">
+        </div>
+        <a class="icon-btn" href="login.html" data-account-link aria-label="Account">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a class="icon-btn" href="cart.html" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu">
+    <button class="close-btn" aria-label="Close menu">&times;</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="orders.html">Track Order</a>
+      <a href="login.html">Account</a>
+    </nav>
+  </div>
+
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Fall / Winter Collection</div>
+        <h1>Dress with <em>intent.</em></h1>
+        <p>Considered menswear built from honest materials — cut for movement, made to outlast the season it was bought for.</p>
+        <div class="hero-cta">
+          <a href="shop.html" class="btn">Shop New Arrivals</a>
+          <a href="shop.html?category=Jackets" class="btn btn-outline">Explore Outerwear</a>
+        </div>
+      </div>
+      <div class="tape vertical"></div>
+      <a href="shop.html" class="hero-media">
+        <img src="https://picsum.photos/seed/heromain/1000/1250" alt="Model wearing the Meridian &amp; Co. fall collection">
+        <span class="tag">FW26 — Look 03</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="tape"></div>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Shop by Category</div>
+          <h2>Find your fit</h2>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-tile" href="shop.html?category=T-Shirts"><img src="https://picsum.photos/seed/cattee/500/650" alt="T-Shirts"><span>T-Shirts</span></a>
+        <a class="cat-tile" href="shop.html?category=Shirts"><img src="https://picsum.photos/seed/catshirt/500/650" alt="Shirts"><span>Shirts</span></a>
+        <a class="cat-tile" href="shop.html?category=Denim"><img src="https://picsum.photos/seed/catdenim/500/650" alt="Denim"><span>Denim</span></a>
+        <a class="cat-tile" href="shop.html?category=Jackets"><img src="https://picsum.photos/seed/catjacket/500/650" alt="Jackets"><span>Jackets</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Just In</div>
+          <h2>Featured products</h2>
+        </div>
+        <a href="shop.html" class="view-all">View All</a>
+      </div>
+      <div class="product-grid" id="rail-featured"></div>
+    </div>
+  </section>
+
+  <section class="promo">
+    <div class="wrap promo-grid" style="padding:0;">
+      <div class="promo-copy">
+        <div class="eyebrow">Limited Run</div>
+        <h2>The Bomber, reworked.</h2>
+        <p>A matte nylon shell, quilted lining and a fit that layers clean under a coat or stands alone. Now 15% off for a limited run.</p>
+        <a href="product.html?id=mf-009" class="btn btn-accent">Shop the Bomber</a>
+      </div>
+      <div class="promo-media">
+        <img src="https://picsum.photos/seed/promobomber/900/700" alt="Bomber jacket promotional feature">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">New Arrivals</div>
+          <h2>Fresh off the line</h2>
+        </div>
+        <a href="shop.html" class="view-all">View All</a>
+      </div>
+      <div class="product-grid" id="rail-new"></div>
+    </div>
+  </section>
+
+  <section class="section tight" style="background:var(--paper-alt);">
+    <div class="wrap story">
+      <div class="story-media">
+        <img src="https://picsum.photos/seed/storymaker/800/800" alt="Meridian & Co. workshop">
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow">Our Story</div>
+        <h2 style="margin:14px 0 20px; font-size:clamp(26px,3vw,38px);">Built on fewer, better things.</h2>
+        <p>Meridian &amp; Co. started as a two-person cutting table and a conviction that most menswear is either disposable or overpriced for no good reason. We work with a small set of mills we trust, hold every pattern to a fit standard before it ships, and would rather sell you one jacket that lasts five years than five that don't.</p>
+        <a href="#" class="btn btn-outline">Read Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Customer Favorites</div>
+          <h2>Best sellers</h2>
+        </div>
+        <a href="shop.html" class="view-all">View All</a>
+      </div>
+      <div class="product-grid" id="rail-best"></div>
+    </div>
+  </section>
+
+  <section class="section tight" style="background:var(--ink); color:#fff;">
+    <div class="wrap" style="max-width:560px; text-align:center;">
+      <div class="eyebrow" style="justify-content:center; color:var(--stone-light);">Stay Informed</div>
+      <h2 style="color:#fff; margin:14px 0 12px; font-size:clamp(26px,3vw,36px);">Join the list</h2>
+      <p style="color:var(--stone-light); margin-bottom:24px;">New drops, restocks and the occasional early-access code. No spam.</p>
+      <form class="newsletter-row" style="max-width:420px; margin:0 auto;" onsubmit="return false">
+        <input type="email" placeholder="Email address">
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;">MERIDIAN <em>&amp; CO.</em></div>
+        <p>Considered menswear for people who dress with intent. Designed in-house, made to be worn for years, not seasons.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All Products</a></li>
+          <li><a href="shop.html?category=T-Shirts">T-Shirts</a></li>
+          <li><a href="shop.html?category=Jackets">Jackets</a></li>
+          <li><a href="shop.html?category=Denim">Denim</a></li>
+        </ul>
+      </div>
+      <div class="col-track">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="orders.html">Track an Order</a></li>
+          <li><a href="cart.html">Shipping &amp; Returns</a></li>
+          <li><a href="account.html">My Account</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-legal">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p>Product drops and early access, once or twice a month.</p>
+        <form class="newsletter-row" onsubmit="return false">
+          <input type="email" placeholder="Email address">
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">
+        <span>&copy; <span data-year></span> Meridian &amp; Co. — Demo store, no real transactions are processed.</span>
+        <span>Privacy &middot; Terms &middot; Accessibility</span>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/products-data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

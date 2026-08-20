@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Meridian &amp; Co.</title>
+<meta name="description" content="Product details — Meridian & Co.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="announce">Free shipping on orders over $150 — Demo Store, no real payments are processed</div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <button class="nav-toggle" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="index.html" class="logo">MERIDIAN <em>&amp; CO.</em></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="shop.html?category=Jackets" class="">Outerwear</a>
+        <a href="orders.html" class="">Track Order</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-bar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="header-search" placeholder="Search products" onkeydown="if(event.key==='Enter'){window.location.href='shop.html?q='+encodeURIComponent(this.value)}">
+        </div>
+        <a class="icon-btn" href="login.html" data-account-link aria-label="Account">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a class="icon-btn" href="cart.html" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu">
+    <button class="close-btn" aria-label="Close menu">&times;</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="orders.html">Track Order</a>
+      <a href="login.html">Account</a>
+    </nav>
+  </div>
+
+
+  <div class="wrap" id="pdp-root" style="padding-top:36px;">
+    <div style="font-size:11.5px; color:var(--stone); margin-bottom:24px;">
+      <a href="index.html">Home</a> &rsaquo; <a href="shop.html">Shop</a> &rsaquo; <span id="pdp-cat">Category</span>
+    </div>
+    <div class="pdp">
+      <div class="pdp-thumbs" id="pdp-thumbs"></div>
+      <div class="pdp-main"><img id="pdp-main-img" src="" alt="Product image"></div>
+      <div class="pdp-info">
+        <h1 id="pdp-name">Product name</h1>
+        <div class="pdp-price" id="pdp-price"></div>
+        <div class="stock-flag" id="pdp-stock"><span class="dot"></span> In stock</div>
+
+        <div class="option-block">
+          <div class="label-row"><span>Color</span></div>
+          <div class="size-row" id="pdp-colors"></div>
+        </div>
+
+        <div class="option-block">
+          <div class="label-row"><span>Size</span><button id="size-guide-btn" type="button">Size guide</button></div>
+          <div class="size-row" id="pdp-sizes"></div>
+        </div>
+
+        <div class="option-block">
+          <div class="label-row"><span>Quantity</span></div>
+          <div class="qty-selector">
+            <button id="qty-minus" type="button">−</button>
+            <span id="pdp-qty-val">1</span>
+            <button id="qty-plus" type="button">+</button>
+          </div>
+        </div>
+
+        <div class="pdp-actions">
+          <button class="btn btn-outline" id="add-to-cart-btn">Add to Cart</button>
+          <button class="btn" id="buy-now-btn">Buy Now</button>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-item open">
+            <div class="accordion-head"><span>Description</span><span class="plus">+</span></div>
+            <div class="accordion-body" style="max-height:200px;"><p id="pdp-desc"></p></div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-head"><span>Material &amp; Care</span><span class="plus">+</span></div>
+            <div class="accordion-body"><p id="pdp-material"></p><p style="margin-top:8px;">Machine wash cold, inside out. Do not bleach. Tumble dry low.</p></div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-head"><span>Shipping</span><span class="plus">+</span></div>
+            <div class="accordion-body"><p>Free standard shipping on orders over $150. Orders ship within 1–2 business days; delivery in 3–6 business days depending on destination.</p></div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-head"><span>Returns</span><span class="plus">+</span></div>
+            <div class="accordion-body"><p>Unworn items with tags may be returned within 30 days for a full refund. Start a return from your Account &rarr; Orders page.</p></div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-head"><span>SKU</span><span class="plus">+</span></div>
+            <div class="accordion-body"><p id="pdp-sku" style="font-family:var(--font-mono);"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="related-heading">
+      <div class="eyebrow">You Might Also Like</div>
+      <h2 style="margin-top:10px;">Related products</h2>
+    </div>
+    <div class="product-grid" id="related-grid"></div>
+  </div>
+
+  <div class="modal-overlay" id="size-guide-modal">
+    <div class="modal-box">
+      <h3>Size Guide</h3>
+      <table class="data-table" style="margin-bottom:20px;">
+        <thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>36–38</td><td>27</td></tr>
+          <tr><td>M</td><td>39–41</td><td>28</td></tr>
+          <tr><td>L</td><td>42–44</td><td>29</td></tr>
+          <tr><td>XL</td><td>45–47</td><td>30</td></tr>
+          <tr><td>XXL</td><td>48–50</td><td>31</td></tr>
+        </tbody>
+      </table>
+      <div class="modal-actions"><button class="btn btn-sm" id="size-guide-close">Close</button></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;">MERIDIAN <em>&amp; CO.</em></div>
+        <p>Considered menswear for people who dress with intent. Designed in-house, made to be worn for years, not seasons.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All Products</a></li>
+          <li><a href="shop.html?category=T-Shirts">T-Shirts</a></li>
+          <li><a href="shop.html?category=Jackets">Jackets</a></li>
+          <li><a href="shop.html?category=Denim">Denim</a></li>
+        </ul>
+      </div>
+      <div class="col-track">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="orders.html">Track an Order</a></li>
+          <li><a href="cart.html">Shipping &amp; Returns</a></li>
+          <li><a href="account.html">My Account</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-legal">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p>Product drops and early access, once or twice a month.</p>
+        <form class="newsletter-row" onsubmit="return false">
+          <input type="email" placeholder="Email address">
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">
+        <span>&copy; <span data-year></span> Meridian &amp; Co. — Demo store, no real transactions are processed.</span>
+        <span>Privacy &middot; Terms &middot; Accessibility</span>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/products-data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/products.js"></script>
+<script src="js/product-detail.js"></script>
+</body>
+</html>

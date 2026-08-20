@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Sign In — Meridian &amp; Co.</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+<link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-login-shell">
+    <div class="admin-login-card">
+      <div class="logo">MERIDIAN <em>&amp; CO.</em></div>
+      <p style="color:var(--stone); font-size:12.5px; margin-bottom:26px;">Admin Console</p>
+      <div class="demo-hint">Demo credentials — Email: <strong>admin@meridian.co</strong> &nbsp; Password: <strong>admin123</strong></div>
+      <form id="admin-login-form">
+        <div class="field"><label>Email</label><input type="email" id="af-email" value="admin@meridian.co" required></div>
+        <div class="field"><label>Password</label><input type="password" id="af-password" value="admin123" required></div>
+        <button class="btn btn-block" type="submit">Sign In to Admin</button>
+      </form>
+      <div class="auth-foot"><a href="../index.html">&larr; Back to store</a></div>
+    </div>
+  </div>
+<script src="../js/products-data.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "mens-fashion-store",
+  "version": "1.0.0",
+  "description": "Meridian & Co. — a demo premium menswear e-commerce storefront. Static frontend (no build step) with an optional Express API scaffold in /backend.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve . -l 5500",
+    "backend": "cd backend && npm install && npm run dev"
+  }
+}

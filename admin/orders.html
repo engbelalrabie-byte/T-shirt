@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orders — Admin — Meridian &amp; Co.</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+<link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="logo">MERIDIAN</div>
+    <span class="tagline">Admin Console</span>
+    <nav class="admin-nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Overview</span></a>
+<a href="products.html" class=""><svg viewBox="0 0 24 24"><path d="M21 8V21H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg><span>Products</span></a>
+<a href="add-product.html" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>Add Product</span></a>
+<a href="categories.html" class=""><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/></svg><span>Categories</span></a>
+<a href="inventory.html" class=""><svg viewBox="0 0 24 24"><path d="M3 3h18v6H3z"/><path d="M3 9v12h18V9"/><path d="M9 13h6"/></svg><span>Inventory</span></a>
+<a href="orders.html" class="active"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Orders</span></a>
+<a href="customers.html" class=""><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Customers</span></a>
+    </nav>
+    <div class="back-store">
+      <a href="../index.html">&larr; <span>Back to Store</span></a>
+      <a href="#" data-admin-logout style="margin-top:10px; display:block;">&#8677; <span>Sign Out</span></a>
+    </div>
+  </aside>
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1>Orders</h1>
+          <div class="sub">View and manage customer orders</div>
+        </div>
+        <div class="admin-user">
+          <div class="avatar">AD</div>
+          <div>Admin<br><span style="color:var(--stone); font-size:11px;">admin@meridian.co</span></div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-toolbar">
+          <div class="search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="order-search" placeholder="Search by order # or customer">
+          </div>
+          <select id="order-status-filter">
+            <option value="all">All Statuses</option>
+            <option value="placed">Order Placed</option>
+            <option value="confirmed">Order Confirmed</option>
+            <option value="preparing">Preparing</option>
+            <option value="shipped">Shipped</option>
+            <option value="transit">In Transit</option>
+            <option value="out">Out for Delivery</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="returned">Returned</option>
+            <option value="refunded">Refunded</option>
+          </select>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+          <tbody id="admin-orders-body"></tbody>
+        </table>
+      </div>
+
+      <div class="modal-overlay" id="order-modal">
+        <div class="modal-box" style="width:min(560px, 92vw);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3 id="om-id" style="margin:0;">#MF10254</h3>
+            <button id="order-modal-close" style="background:none; border:none; font-size:20px;">&times;</button>
+          </div>
+          <div class="review-block"><h4>Customer</h4><p id="om-customer"></p></div>
+          <div class="review-block"><h4>Shipping Address</h4><p id="om-address"></p></div>
+          <div class="review-block"><h4>Items</h4><div id="om-items"></div></div>
+          <div class="review-block"><h4>Payment</h4><p id="om-payment"></p></div>
+          <div class="review-block" style="display:flex; justify-content:space-between; align-items:center;">
+            <h4 style="margin:0;">Total</h4><strong id="om-total" style="font-family:var(--font-mono);"></strong>
+          </div>
+          <div class="field" style="margin-top:16px;">
+            <label>Update Status</label>
+            <select id="om-status-select">
+              <option value="placed">Order Placed</option>
+              <option value="confirmed">Order Confirmed</option>
+              <option value="preparing">Preparing</option>
+              <option value="shipped">Shipped</option>
+              <option value="transit">In Transit</option>
+              <option value="out">Out for Delivery</option>
+              <option value="delivered">Delivered</option>
+              <option value="returned">Returned</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-sm btn-outline" id="om-cancel-btn" style="border-color:var(--danger); color:var(--danger);">Cancel Order</button>
+            <button class="btn btn-sm" id="om-update-status">Update Status</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-box">
+      <h3>Please confirm</h3>
+      <p id="confirm-modal-text">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" id="confirm-modal-no">Cancel</button>
+        <button class="btn btn-sm btn-accent" id="confirm-modal-yes">Confirm</button>
+      </div>
+    </div>
+  </div>
+<script src="../js/products-data.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>
